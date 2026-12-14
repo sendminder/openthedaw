@@ -1,0 +1,49 @@
+{
+  "name": "openthedaw",
+  "productName": "OpenTheDAW",
+  "version": "0.3.0",
+  "description": "A local-first audio workstation for musicians and their coding assistants",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "main": "dist/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "start": "electron .",
+    "build": "npm run build:engine && npm run build:app",
+    "build:engine": "node scripts/build-engine.mjs",
+    "build:app": "tsc --noEmit && node scripts/build-app.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:native": "node scripts/build-engine.mjs --fixtures && tsx --test tests/native/*.test.ts",
+    "test:desktop": "node tests/desktop.mjs",
+    "validate": "npm run build && npm test && npm run test:native && npm run test:desktop",
+    "package": "npm run build && node scripts/package.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "format": "prettier --write apps packages scripts tests package.json tsconfig.json",
+    "check:format": "prettier --check apps packages scripts tests package.json tsconfig.json",
+    "source": "node scripts/source.mjs"
+  },
+  "dependencies": {
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^24.0.0",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "electron": "45.7.0",
+    "esbuild": "0.28.2",
+    "lucide": "0.468.0",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.2",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "8.4.2",
+    "zod": "4.6.7"
+  }
+}
