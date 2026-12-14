@@ -1,0 +1,6 @@
+[
+  {"op":"generate","kind":"pad","name":"Dream Pad","mood":"dreamy","bar":9,"bars":4,"variant":3},
+  {"op":"mix","track":"Dream Pad","db":-9,"pan":0.1,"out":"Music bus"},
+  {"op":"effect","track":"Dream Pad","type":"eq","params":{"Low":-3,"High":2}},
+  {"op":"effect","track":"Dream Pad","type":"echo","params":{"Delay":310,"Mix":18}}
+]
