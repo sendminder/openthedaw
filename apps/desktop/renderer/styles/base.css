@@ -1,0 +1,166 @@
+:root {
+  color-scheme: dark;
+  --bg: #101113;
+  --panel: #17181b;
+  --light: #202227;
+  --border: #303238;
+  --weak: #a4a9b3;
+  --text: #f1f3f6;
+  --mint: #69e6bd;
+  --danger: #ff7381;
+  --focus: #8ef2d3;
+  --head: clamp(204px, 16.6vw, 258px);
+  --side: clamp(292px, 23vw, 386px);
+  --small: 5px;
+  --medium: 8px;
+  --large: 12px;
+  --gap: 8px;
+  font:
+    13px -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #3b3d46 transparent;
+}
+body {
+  margin: 0;
+  user-select: none;
+  min-width: 750px;
+  height: 100dvh;
+  min-height: 610px;
+  display: flex;
+  flex-direction: column;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+button,
+.line,
+header,
+nav,
+.brand,
+.display,
+.transport,
+.tracktop,
+.edittools,
+.display label,
+.strip,
+.row,
+.readout {
+  display: flex;
+  align-items: center;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 500;
+  gap: var(--gap);
+  height: 30px;
+  min-width: 29px;
+  padding: 0 6px;
+  color: var(--weak);
+  white-space: nowrap;
+  transition:
+    background 0.14s,
+    color 0.14s;
+}
+button:hover,
+select:hover {
+  background-color: #ffffff0f;
+  color: white;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus);
+}
+button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+button.active {
+  color: var(--mint);
+  background: #65edbe17;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+.spacer {
+  flex: 1;
+}
+.divider {
+  height: 19px;
+  width: 1px;
+  background: #34363d;
+  margin: 0 7px;
+}
+dialog {
+  width: min(410px, 90vw);
+  background: #1b1c22;
+  padding: 20px;
+  border: 1px solid #393b45;
+  border-radius: 14px;
+  color: white;
+  box-shadow: 0 12px 72px #0008;
+}
+dialog::backdrop {
+  background: #05060a90;
+  backdrop-filter: blur(3px);
+}
+dialog h2 {
+  font-size: 17px;
+}
+#content {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+#content input:not([type='range']),
+#content select {
+  background: #111216;
+  border-radius: 6px;
+  padding: 10px;
+  width: 100%;
+  max-width: none;
+}
+#content input[type='range'] {
+  --c: var(--mint);
+}
+#content label {
+  color: #c2c5d1;
+  display: grid;
+  gap: 5px;
+}
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  background: #30333e;
+  padding: 11px 17px;
+  border-radius: var(--medium);
+  box-shadow: 0 6px 18px #0005;
+  z-index: 10;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+#toast:empty {
+  display: none;
+}

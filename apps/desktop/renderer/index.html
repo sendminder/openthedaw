@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenTheDAW</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../../../assets/mark.svg" width="31" height="31" alt="" />
+        OpenTheDAW
+      </div>
+      <div class="divider"></div>
+      <button id="project" title="Project menu">
+        <span id="title">Studio</span>
+        <i data-icon="ChevronDown"></i>
+      </button>
+      <button id="save" title="Save · ⌘S"><i data-icon="Save"></i></button>
+      <div class="spacer"></div>
+      <div class="transport">
+        <button id="home" title="Return to start · Home"><i data-icon="SkipBack"></i></button>
+        <button id="play" title="Play / pause · Space"><i data-icon="Play"></i></button>
+        <button id="record" title="Record from microphone · R"><i data-icon="Circle"></i></button>
+        <button id="loop" title="Loop project · L"><i data-icon="Repeat"></i></button>
+        <button id="metronome" title="Metronome · K">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.8"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 21 9 3h5l1.6 5.5M18 15l1.8 6H4M6 17h12M11 17 21 5M16 7l4 3" />
+          </svg>
+        </button>
+      </div>
+      <div class="display">
+        <span id="clock">
+          00:00
+          <span>.000</span>
+        </span>
+        <div class="divider"></div>
+        <label>
+          <input id="bpm" type="number" min="40" max="240" aria-label="Tempo" />
+          BPM
+        </label>
+        <span class="signature">4/4</span>
+      </div>
+      <div class="spacer"></div>
+      <button id="audioSetup" title="Audio devices"><i data-icon="Headphones"></i></button>
+      <button id="import" class="outline" title="Import audio or MIDI">
+        <i data-icon="Import"></i>
+        Import
+      </button>
+      <button id="export" class="primary" title="Export WAV or MIDI">
+        <i data-icon="Download"></i>
+        Export
+      </button>
+      <button id="panel" class="active" title="Assistant · Terminal"><i data-icon="PanelRight"></i></button>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <main>
+      <section id="editor">
+        <nav class="tools">
+          <div class="tracktop">
+            <strong>Tracks</strong>
+            <small id="count"></small>
+            <div class="spacer"></div>
+            <button id="merge" title="Merge tracks · Shift-click to select multiple">
+              <i data-icon="Merge"></i>
+            </button>
+            <button id="stems" title="Stem library"><i data-icon="CloudDownload"></i></button>
+            <button id="add" title="Add track"><i data-icon="Plus"></i></button>
+          </div>
+          <div class="edittools">
+            <button id="undo" title="Undo · ⌘Z"><i data-icon="Undo2"></i></button>
+            <button id="redo" title="Redo · ⇧⌘Z"><i data-icon="Redo2"></i></button>
+            <div class="divider"></div>
+            <button id="pointer" class="active" title="Select and move">
+              <i data-icon="MousePointer2"></i>
+            </button>
+            <button id="cut" title="Split clip"><i data-icon="Scissors"></i></button>
+            <button id="cycle" title="Loop selected clip · Shift + L"><i data-icon="Repeat1"></i></button>
+            <button id="duplicate" title="Duplicate clip · ⌘D"><i data-icon="Copy"></i></button>
+            <button id="delete" title="Delete clip · Backspace"><i data-icon="Trash2"></i></button>
+            <div class="spacer"></div>
+            <button id="snap" class="active" title="Snap to grid"><i data-icon="Magnet"></i></button>
+            <select id="grid" title="Grid">
+              <option value="3840">1 bar</option>
+              <option value="960" selected>1/4</option>
+              <option value="480">1/8</option>
+              <option value="240">1/16</option>
+            </select>
+            <div class="divider"></div>
+            <button id="minus" title="Zoom out"><i data-icon="ZoomOut"></i></button>
+            <button id="plus" title="Zoom in"><i data-icon="ZoomIn"></i></button>
+          </div>
+        </nav>
+        <div id="recording" class="line" hidden>
+          <span class="redDot"></span>
+          <strong>Recording</strong>
+          <span>Input 1</span>
+          <div class="inputMeter"><div id="livePeak"></div></div>
+          <span id="inputDB"></span>
+          <div class="spacer"></div>
+          <button id="finishRecording">
+            <i data-icon="Square"></i>
+            Stop
+          </button>
+        </div>
+        <div id="review" hidden role="status"></div>
+        <div id="scroll"><div id="arrange"></div></div>
+        <div id="master"></div>
+        <section id="bottom">
+          <div
+            id="splitter"
+            role="separator"
+            aria-label="Resize piano roll"
+            title="Drag to resize · Double-click to reset"
+            hidden
+          ></div>
+          <nav class="racknav">
+            <button id="effectsTab" class="current">
+              <i data-icon="SlidersHorizontal"></i>
+              Effects
+            </button>
+            <button id="notesTab" title="Piano roll · N">
+              <i data-icon="Piano"></i>
+              Notes
+            </button>
+            <div class="divider"></div>
+            <strong id="selected"></strong>
+            <button id="settings" title="Channel settings"><i data-icon="Settings2"></i></button>
+            <div class="spacer"></div>
+            <button id="route"></button>
+            <button id="vst" title="VST3 effects">
+              <i data-icon="PlugZap"></i>
+              VST3
+            </button>
+            <button id="collapse" title="Collapse panel"><i data-icon="ChevronDown"></i></button>
+          </nav>
+          <div id="devices"></div>
+          <section id="piano" hidden></section>
+        </section>
+      </section>
+      <aside id="sidebar">
+        <nav class="tabs">
+          <button class="current" id="assistant">
+            <i data-icon="Sparkles"></i>
+            Assistant
+          </button>
+          <button id="terminal">
+            <i data-icon="SquareTerminal"></i>
+            Terminal
+          </button>
+          <div class="spacer"></div>
+          <button id="expand" title="Toggle sidebar width"><i data-icon="Maximize2"></i></button>
+        </nav>
+        <div id="chat">
+          <div id="messages" role="log" aria-label="Conversation">
+            <div id="welcome">
+              <canvas id="aura" width="800" height="320"></canvas>
+              <h2>What shall we make?</h2>
+              <p>
+                Name a track or edit the selection.
+                <br />
+                Listen before you apply it.
+              </p>
+              <div class="suggestions">
+                <button data-ask="Add 4 bars of dreamy pads">
+                  <i data-icon="Waves"></i>
+                  Add 4 bars of dreamy pads
+                  <i data-icon="ArrowUpRight"></i>
+                </button>
+                <button data-ask="Make it funkier">
+                  <i data-icon="Drum"></i>
+                  Make it funkier
+                  <i data-icon="ArrowUpRight"></i>
+                </button>
+                <button data-ask="Merge tracks">
+                  <i data-icon="Merge"></i>
+                  Merge tracks
+                  <i data-icon="ArrowUpRight"></i>
+                </button>
+                <button data-ask="Analyze mix levels">
+                  <i data-icon="Activity"></i>
+                  Analyze mix levels
+                  <i data-icon="ArrowUpRight"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <section id="chatReview" hidden aria-label="Review proposal">
+            <div class="line">
+              <strong id="previewLabel"></strong>
+              <div class="spacer"></div>
+              <button id="chatCompare" title="Compare original and preview"></button>
+            </div>
+            <div id="nextHint" hidden>Resolve this preview to run your next command.</div>
+            <div class="line preview-actions">
+              <button id="chatListen" title="Listen from the edit">
+                <i data-icon="Play"></i>
+                Listen
+              </button>
+              <div class="spacer"></div>
+              <button id="chatDiscard">Discard</button>
+              <button id="chatApply" class="primary">Apply</button>
+            </div>
+          </section>
+          <form id="ask">
+            <div id="agentInfo" hidden></div>
+            <div id="commandTarget" aria-live="polite"></div>
+            <textarea
+              id="prompt"
+              aria-label="Music command"
+              placeholder="Try “More funky” or “Remove track”"
+              rows="2"
+            ></textarea>
+            <div class="line">
+              <button type="button" id="mode" title="Examples and MCP permissions">
+                <i data-icon="WandSparkles"></i>
+                <span id="modeName">Local commands</span>
+                <i data-icon="ChevronDown"></i>
+              </button>
+              <div class="spacer"></div>
+              <button id="submit" class="send" title="Preview"><i data-icon="ArrowUp"></i></button>
+            </div>
+          </form>
+        </div>
+        <div id="shell" hidden></div>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="line">
+        <h2 id="heading"></h2>
+        <div class="spacer"></div>
+        <button id="close" title="Close"><i data-icon="X"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

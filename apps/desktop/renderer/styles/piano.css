@@ -1,0 +1,364 @@
+#piano {
+  display: flex;
+  --row: 16px;
+  height: clamp(220px, var(--panel-height, clamp(285px, 40vh, 520px)), calc(100dvh - 332px));
+  flex-direction: column;
+  --key: 50px;
+  background: var(--bg);
+}
+.piano-tools {
+  gap: 4px;
+  padding: 4px 12px;
+  background: #17181c;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.piano-tools select {
+  background: var(--light);
+  height: 26px;
+  padding: 0 6px;
+}
+#patternChoice {
+  max-width: clamp(108px, 13vw, 220px);
+}
+.piano-tools button {
+  height: 26px;
+}
+#noteInfo {
+  font-size: 11px;
+  color: var(--weak);
+  font-variant-numeric: tabular-nums;
+}
+#keysScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  outline: none;
+}
+#keyspace {
+  height: calc(20px + 128 * var(--row));
+  position: relative;
+}
+.piano-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 20px;
+  display: flex;
+  background: var(--light);
+  border-bottom: 1px solid #393c43;
+}
+.piano-corner {
+  width: var(--key);
+  color: var(--weak);
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--light);
+  text-align: center;
+}
+#noteRuler {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+#noteRuler span {
+  position: absolute;
+  font-size: 10px;
+  color: #b7bdc6;
+  padding: 3px 5px;
+  height: 100%;
+  border-left: 1px solid #42444b;
+}
+.key-row {
+  height: var(--row);
+  background: #181a1e;
+  border-bottom: 1px solid #0d0e10;
+}
+.key-row.black {
+  background: #101113;
+}
+.key-row b {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  width: var(--key);
+  height: 100%;
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  text-align: right;
+  background: #34373f;
+  color: #c5c7ce;
+  padding: 1px 8px 0 0;
+}
+.key-row.black b {
+  background: #202228;
+  color: #8c93a0;
+}
+.key-row.octave b {
+  color: var(--c);
+  font-weight: 650;
+}
+.key-row.octave {
+  border-bottom: 1px solid #42464d;
+}
+#noteSheet,
+#velocityBars {
+  background-image:
+    linear-gradient(to right, #ffffff0a 1px, transparent 1px),
+    linear-gradient(to right, #ffffff15 1px, transparent 1px),
+    linear-gradient(to right, #ffffff22 1px, transparent 1px);
+  background-size:
+    var(--step) 100%,
+    var(--beat) 100%,
+    calc(var(--beat) * 4) 100%;
+}
+#noteSheet {
+  position: absolute;
+  inset: 20px 0 0 var(--key);
+  cursor: crosshair;
+  touch-action: none;
+}
+#noteHead {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  background: white;
+  width: 1px;
+  pointer-events: none;
+}
+.midi {
+  position: absolute;
+  height: calc(var(--row) - 1px);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--c) var(--intensity), #35373c);
+  min-width: 5px;
+  cursor: grab;
+  overflow: hidden;
+  border-right: 1px solid #121316;
+}
+.midi span {
+  font-size: 9px;
+  line-height: calc(var(--row) - 1px);
+  color: #141517;
+  font-weight: 600;
+  display: block;
+  padding-left: 4px;
+  pointer-events: none;
+}
+.midi.chosen,
+.midi:hover {
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px white;
+  z-index: 1;
+}
+.midi .resize {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(35%, 8px);
+  height: 100%;
+  cursor: ew-resize;
+  background: #0002;
+}
+.key-row b {
+  cursor: pointer;
+  line-height: calc(var(--row) - 1px);
+  padding-top: 0;
+}
+.key-row b:hover,
+.key-row b.sounding {
+  background: var(--c);
+  color: #101113;
+}
+.velocities {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: min(var(--vel, clamp(60px, 8.8vh, 112px)), 46%);
+  border-top: 1px solid #393c43;
+  background: #131519;
+}
+.velocity-key {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--key);
+  font:
+    9px ui-monospace,
+    monospace;
+  color: #858b96;
+  background: #1b1d22;
+  border-right: 1px solid var(--border);
+  padding-block: 5px;
+}
+.velocity-key strong {
+  color: #ccd0da;
+  letter-spacing: 0.5px;
+}
+#velGrip {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  cursor: ns-resize;
+  z-index: 6;
+  touch-action: none;
+}
+#velGrip:after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: #51545e;
+}
+#velGrip:hover:after {
+  background: var(--c);
+}
+#velocityScroll {
+  overflow: hidden;
+  flex: 1;
+}
+#velocityBars {
+  position: relative;
+  height: 100%;
+  touch-action: none;
+}
+#velocityBars:after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed #ffffff12;
+  pointer-events: none;
+}
+#velocityBars div {
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  cursor: ns-resize;
+  opacity: 0.66;
+  color: var(--c);
+}
+#velocityBars div:before {
+  content: '';
+  position: absolute;
+  inset: 2px 2px 0 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+#velocityBars div:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#velocityBars div i {
+  position: absolute;
+  inset: -5px -1px 0;
+}
+#velocityBars div:hover,
+#velocityBars .chosen {
+  opacity: 1;
+  z-index: 2;
+}
+#velocityBars .chosen:after,
+#velocityBars div:hover:after {
+  box-shadow: 0 0 0 1px white;
+  background: #fff;
+}
+#velocityBars .chosen:before {
+  background: linear-gradient(white, var(--c));
+}
+.note-footer {
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--weak);
+  background: var(--panel);
+  gap: 6px;
+  border-top: 1px solid #2b2d33;
+}
+.note-footer label {
+  font-weight: 550;
+}
+.note-footer button {
+  min-width: 20px;
+  height: 20px;
+  padding: 0;
+  background: #25272e;
+}
+#noteVelocity {
+  background: #101113;
+  border-radius: 4px;
+  width: 42px;
+  height: 23px;
+  color: var(--text);
+  padding: 2px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#velocityRange {
+  flex: 0 1 98px;
+  margin-left: 6px;
+}
+#velocityRange:disabled {
+  opacity: 0.34;
+}
+.note-tip {
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#selectionBox {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  border: 1px solid var(--c);
+  border-radius: 3px;
+}
+#velocityRamp {
+  font-size: 11px;
+  padding: 0 7px;
+  gap: 4px;
+  margin-inline: 4px;
+  height: 22px;
+}
+#bottom {
+  position: relative;
+}
+#splitter {
+  position: absolute;
+  left: 0;
+  top: -3px;
+  right: 0;
+  height: 7px;
+  z-index: 6;
+  cursor: ns-resize;
+  touch-action: none;
+}
+#splitter:after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 32px;
+  height: 3px;
+  background: #50545d;
+  border-radius: 3px;
+}
+#splitter:hover:after {
+  background: var(--mint);
+}

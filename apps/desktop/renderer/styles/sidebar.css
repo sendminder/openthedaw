@@ -1,0 +1,236 @@
+aside {
+  width: var(--side);
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+aside.large {
+  width: 47vw;
+}
+.tabs {
+  padding: 0 11px;
+  gap: 10px;
+}
+.tabs button {
+  height: 100%;
+  font-size: 13px;
+  border-radius: 0;
+  padding: 0 7px;
+  gap: 7px;
+}
+.tabs .current {
+  color: #f4f2ff;
+  box-shadow: inset 0 -2px var(--mint);
+}
+.tabs .current svg,
+#mode svg:first-child,
+.purple {
+  color: var(--mint);
+}
+#chat,
+#shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+#messages {
+  overflow: auto;
+  flex: 1;
+  padding: 0 18px;
+  user-select: text;
+}
+#welcome {
+  text-align: center;
+  margin: clamp(8px, 4.5vh, 70px) auto 12px;
+  max-width: 340px;
+}
+#aura {
+  width: 116%;
+  margin: 0 -8% -2px;
+  display: block;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.55px;
+  font-weight: 600;
+  margin: 0;
+}
+p {
+  color: var(--weak);
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.suggestions {
+  margin-top: 28px;
+  display: grid;
+  gap: 9px;
+}
+.suggestions button,
+#content button.choice {
+  border-radius: var(--medium);
+  height: 43px;
+  justify-content: start;
+  background: var(--light);
+  border: 1px solid #32333c;
+  font-size: 12.5px;
+  color: #dbdce5;
+  font-weight: 450;
+  gap: 10px;
+  padding: 0 12px;
+}
+.suggestions button:hover,
+#content button.choice:hover {
+  background: #2b2b34;
+  border-color: #555369;
+}
+.suggestions svg {
+  color: var(--mint);
+}
+.suggestions svg:last-child {
+  color: #858898;
+  margin-left: auto;
+  width: 14px;
+}
+#ask {
+  margin: 15px;
+  border: 1px solid #42414f;
+  background: #212229;
+  padding: 13px;
+  border-radius: 13px;
+  box-shadow: 0 4px 10px #0001;
+}
+
+textarea {
+  resize: none;
+  padding: 0;
+  line-height: 1.5;
+  width: 100%;
+  outline: none !important;
+}
+#ask .line {
+  margin-top: 6px;
+}
+#mode {
+  font-size: 11.5px;
+  gap: 6px;
+  padding: 0;
+}
+.send {
+  background: var(--mint);
+  color: #221d33;
+  border-radius: var(--medium);
+}
+
+.bubble {
+  line-height: 1.6;
+  margin: 16px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble.user {
+  margin-left: 10%;
+  background: #20382f;
+  border-radius: var(--large);
+  padding: 10px 15px;
+}
+#shell {
+  padding: 10px;
+  gap: 12px;
+}
+#console {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+#console:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
+#ask:focus-within {
+  border-color: #6acbae;
+}
+#ask textarea {
+  font-size: 13px;
+}
+#mode.granted {
+  color: var(--mint);
+}
+#messages .user {
+  color: #def6ee;
+}
+.send:hover {
+  background: #94ffda;
+  color: black;
+}
+.bubble.stats {
+  font:
+    12px/1.8 ui-monospace,
+    monospace;
+}
+.bubble button {
+  font-size: 12px;
+  margin-top: 12px;
+  height: 30px;
+}
+#shell {
+  gap: 8px;
+  min-width: 0;
+}
+.terminal-actions button {
+  font-size: 12px;
+  gap: 6px;
+}
+.terminal-actions .running:before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+#terminalBody {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex: 1;
+}
+#terminalStart {
+  max-width: 305px;
+  text-align: center;
+  align-self: center;
+  margin: 0 auto;
+  padding: 12px;
+}
+#terminalStart h2 {
+  margin: 14px auto;
+}
+#terminalStart > svg {
+  color: var(--mint);
+}
+#terminalStart button {
+  margin: 22px auto 12px;
+}
+.small,
+.terminal-status {
+  font-size: 11px;
+  color: var(--weak);
+}
+.terminal-status {
+  padding: 3px 6px;
+}
+.terminal-view {
+  position: absolute;
+  inset: 0;
+  padding: 9px 6px 8px 10px;
+  background: #101113;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.terminal-view .xterm {
+  height: 100%;
+  user-select: text;
+}

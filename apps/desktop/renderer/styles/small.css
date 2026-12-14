@@ -1,0 +1,65 @@
+@media (max-width: 1200px) {
+  header {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  .signature,
+  .eqplot {
+    display: none;
+  }
+  .devicebody {
+    padding: 6px;
+    gap: 3px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .transport {
+    gap: 2px;
+  }
+  .tracktop {
+    padding-left: 14px;
+  }
+  .strip {
+    padding-inline: 10px;
+  }
+  .edittools {
+    gap: 0;
+    padding: 0 6px;
+  }
+  .divider {
+    margin: 0 4px;
+  }
+}
+@media (max-width: 1030px) {
+  aside,
+  aside.large {
+    position: absolute;
+    right: 0;
+    top: 68px;
+    bottom: 0;
+    z-index: 9;
+    box-shadow: -8px 0 24px #0005;
+  }
+  #title {
+    max-width: 90px;
+  }
+  .outline,
+  .primary {
+    padding: 0 9px;
+  }
+  .brand {
+    font-size: 0;
+  }
+  #import {
+    font-size: 0;
+    gap: 0;
+  }
+  .display {
+    padding: 0 6px;
+  }
+  .display .divider {
+    margin: 0;
+  }
+}
