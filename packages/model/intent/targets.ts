@@ -70,15 +70,21 @@ function unquote(s: string) {
 export function targets(raw: string, ctx: Context, allowAll = false): Channel[] {
   const { project: p } = ctx
   const list = channels(p)
-  const named = (s: string) => list.filter((t) => fold(t.name) === unquote(s))
+  // Position references win over numeric names. Quoted names have already
+  // been resolved to @channel tokens by protectNames.
+  const numeric = /^#?\s*(\d+)(?:st|nd|rd|th|번(?:째)?)?$/
+  const named = (s: string) =>
+    numeric.test(compact(removeAll(s, trackNoun))) ? [] : list.filter((t) => fold(t.name) === unquote(s))
   const numbered = (n: number) => {
     if (!p.tracks[n - 1])
       throw new TargetError('There is no track ' + n + '. This song has ' + p.tracks.length + ' tracks.')
     return p.tracks[n - 1]
   }
-  const selected = () => {
+  const selected = (reference = '') => {
     const result = selection(ctx)
     if (!result.length) throw new TargetError('Select a track in the timeline first.')
+    if (/(?:\bboth\b|두\s*(?:개)?)/.test(reference) && result.length !== 2)
+      throw new TargetError('Select two tracks or name them both.')
     return result
   }
   let text = compact(raw)
@@ -91,8 +97,15 @@ export function targets(raw: string, ctx: Context, allowAll = false): Channel[] 
   text = tidy(text)
   if (text && named(text).length && !/^(?:tracks?|it|selected|all|트랙|트렉)$/.test(text))
     return [mustChoose(named(text), text)]
-  const noNoun = tidy(removeAll(text, trackNoun))
-  if (!noNoun || selectedWords.test(noNoun)) return selected()
+  // Strip the focus particle only after checking the full name. A track
+  // named "낭만" must not turn into "낭" when followed by "트랙".
+  const reference = (phrase: string) => {
+    const bare = tidy(removeAll(phrase, trackNoun))
+    if (named(bare).length) return bare
+    return bare.replace(/만$/, '').trim()
+  }
+  const noNoun = reference(text)
+  if (!noNoun || selectedWords.test(noNoun)) return selected(noNoun)
   if (/^(?:all|every|everything|all of them|전체|모든|모두|다)$/.test(noNoun)) {
     if (!allowAll || !p.tracks.length) throw new TargetError('Choose the tracks you want to change.')
     return p.tracks
@@ -111,13 +124,13 @@ export function targets(raw: string, ctx: Context, allowAll = false): Channel[] 
     const token = q.match(/^@channel(\d+)$/)
     if (token && list[+token[1]]) return [list[+token[1]]]
     if (q && named(q).length) return [mustChoose(named(q), q)]
-    const s = tidy(removeAll(q, trackNoun))
-    if (!s && q) return selected()
+    const s = reference(q)
+    if (!s && q) throw new TargetError('Specify which tracks to include in the list.')
     if (s !== q && s.startsWith('@channel')) return parse(s)
-    if (selectedWords.test(s)) return selected()
-    if (named(s).length) return [mustChoose(named(s), s)]
-    const num = s.match(/^#?\s*(\d+)(?:st|nd|rd|th|번(?:째)?)?$/)
+    if (selectedWords.test(s)) return selected(s)
+    const num = s.match(numeric)
     if (num) return [numbered(+num[1])]
+    if (named(s).length) return [mustChoose(named(s), s)]
     if (cardinal.includes(s)) return [numbered(cardinal.indexOf(s) + 1)]
     if (ordinal.includes(s)) return [numbered(ordinal.indexOf(s) + 1)]
     if (/^(?:last|마지막)$/.test(s)) return [numbered(p.tracks.length)]
@@ -142,19 +155,23 @@ export function targets(raw: string, ctx: Context, allowAll = false): Channel[] 
     if (/^#?\d+번?(?:\s+#?\d+번?)+$/.test(s)) return s.split(' ').flatMap((word) => parse(word))
     throw new TargetError('I couldn’t find “' + unquote(s) + '”. Use the track name or number.')
   }
-  // Protect quoted names, including punctuation such as "Guitar + FX".
+  // Preserve quoted names and Oxford commas. An incomplete list such as
+  // "remove drums and" must not collapse to its first valid target.
+  const incomplete = () => new TargetError('Finish the list of tracks or choose them by number.')
   const parts: string[] = []
   let start = 0
   for (const m of text.matchAll(
-    /"[^"]*"|(?:\s*(?:,|\+|&|\/|와|과|이랑|랑|하고|및|\b(?:and|with|into|plus)\b)\s*)/g,
+    /"[^"]*"|(?:\s*(?:,(?:\s+and\b)?|\+|&|\/|와|과|이랑|랑|하고|및|\b(?:and|with|into|plus)\b)\s*)/g,
   )) {
     if (m[0].startsWith('"')) continue
     const token = text.slice(start, m.index).trim()
-    if (token) parts.push(token)
+    if (!token) throw incomplete()
+    parts.push(token)
     start = m.index + m[0].length
   }
   const tail = text.slice(start).trim()
-  if (tail) parts.push(tail)
+  if (!tail) throw incomplete()
+  parts.push(tail)
   const matches = parts.flatMap(parse)
   if (!matches.length) throw new TargetError('Choose a track by name or number.')
   return Array.from(new Set(matches))

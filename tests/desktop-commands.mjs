@@ -143,11 +143,21 @@ export async function desktopCommands({ page, click, state, waitState, waitForEd
   assert.equal(await l('.picker input:checked').count(), 2)
   await l('[data-cancel]').click()
   await row(keys.id).locator('strong').click()
-  await ask('remove vocals')
-  await l('.picker').waitFor()
-  assert.equal(await l('.picker input:checked').count(), 0)
-  assert(!(await state()).preview)
-  await l('[data-cancel]').click()
+  for (const phrase of ['remove vocals', 'remove bass and']) {
+    await ask(phrase)
+    await l('.picker').waitFor()
+    assert.equal(await l('.picker input:checked').count(), 0)
+    assert(!(await state()).preview)
+    await l('[data-cancel]').click()
+  }
+  await ask('베이스만 더 펑키하게 해줘')
+  const bassGroove = (await review()).project
+  assert.notDeepEqual(bassGroove.tracks[1].clips, bass.clips)
+  assert.deepEqual(
+    bassGroove.tracks.filter((t) => t.id !== bass.id),
+    original.tracks.filter((t) => t.id !== bass.id),
+  )
+  await discard()
   await ask('reverse bass')
   assert(!(await state()).preview)
   assert.deepEqual((await state()).project, original)

@@ -61,6 +61,7 @@ test('explicit track names, numbers and lists are resolved in requested order', 
     'combine 1, 2',
     'merge track 1 with track 2',
     '1번 트랙과 2번 트랙 합쳐줘',
+    '1번이랑 2번만 합쳐줘',
     '드럼이랑 베이스 트랙 병합해줘',
     'merge traks 1-2',
   ]) {
@@ -99,6 +100,16 @@ test('unsupported, ambiguous, negated, or partially unknown requests never fall 
     'never remove bass',
     'don’t merge drums and bass',
     'remove bass and cello',
+    'remove bass and',
+    'remove track and',
+    'remove bass and track',
+    'remove this clip and track',
+    'remove and bass',
+    'remove both tracks',
+    'remove 1, , 3',
+    'remove 1, 2,',
+    'merge drums and bass and',
+    '베이스랑 삭제해줘',
     'remove track 99',
     'remove bassoon',
     'remove bass drum',
@@ -385,4 +396,35 @@ test('more of the same tone adjusts only the targeted patterns and preserves the
   await assert.rejects(session.edit(session.request(run('96 BPM')), 'Same tempo'), /No changes/)
   assert.equal(session.state().canUndo, false)
   session.dispose()
+})
+
+test('Korean focus particles, explicit pairs and complete track lists keep the intended scope', () => {
+  const { ctx, clip, bass, drums, keys, run } = setup()
+  assert.deepEqual(run('베이스만 더 펑키하게 해줘'), run('Make Bass funkier'))
+  assert.deepEqual(run('베이스 트랙만 삭제해줘'), run('Remove track 2'))
+  assert.deepEqual(run('1번 트랙만 삭제해줘'), run('Remove track 1'))
+  assert.deepEqual(run('조금만 더 펑키하게 해줘'), [
+    { op: 'groove', style: 'funk', clip: clip.id, amount: 40 },
+  ])
+  const notes = [clip.notes[0].id]
+  assert.deepEqual(interpret('선택한 노트만 더 펑키하게 해줘', { ...ctx, notes }), [
+    { op: 'groove', style: 'funk', clip: clip.id, notes },
+  ])
+  assert.deepEqual(
+    interpret('remove both tracks', { ...ctx, tracks: [keys.id, bass.id] }),
+    run('remove tracks 3 and 2'),
+  )
+  assert.deepEqual(run('merge tracks 1, 2, and 3'), [
+    { op: 'mergeTracks', tracks: [drums.id, bass.id, keys.id], mode: 'clips' },
+  ])
+  const named = makeChannel('낭만', 'keys')
+  ctx.project.tracks.push(named)
+  assert.deepEqual(run('낭만 트랙 삭제'), [{ op: 'removeTrack', track: named.id }])
+  const number = makeChannel('2', 'audio')
+  const label = makeChannel('Track 2', 'audio')
+  ctx.project.tracks.push(number, label)
+  assert.deepEqual(run('remove track 2'), [{ op: 'removeTrack', track: bass.id }])
+  assert.deepEqual(run('remove 2'), [{ op: 'removeTrack', track: bass.id }])
+  assert.deepEqual(run('remove "2"'), [{ op: 'removeTrack', track: number.id }])
+  assert.deepEqual(run('remove "Track 2"'), [{ op: 'removeTrack', track: label.id }])
 })

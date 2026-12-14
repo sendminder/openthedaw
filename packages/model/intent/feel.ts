@@ -15,7 +15,7 @@ const styles: Record<GrooveStyle, RegExp> = {
 }
 const strength = /(?:\b(?:amount|strength)\s*(?:to|at)?\s*)?(\d+)\s*%/
 const filler =
-  /\b(?:it|this|that|sound|sounds|feel|feeling|make|more|a|bit|little|much|really|some|very|slightly|even|give|me|please|add|apply|to|on|with|of|at|in|for|vibe|rhythm|style|play|way|whole|entire|like)\b|(?:조금|좀|더|약간|정말|훨씬|많이|훨씬|느낌(?:으로)?|스타일(?:로)?|전체|만들어|추가|바꿔|넣어|주세요|줘|해|하게|있게|감|있도록|살려|이걸|이거|를|을|으로)/g
+  /\b(?:it|this|that|sound|sounds|feel|feeling|make|more|a|bit|little|much|really|some|very|slightly|even|give|me|please|add|apply|to|on|with|of|at|in|for|vibe|rhythm|style|play|way|whole|entire|like)\b|(?:조금만?|좀|더|약간만?|정말|훨씬|많이|느낌(?:으로)?|스타일(?:로)?|전체|만들어|추가|바꿔|넣어|주세요|줘|해|하게|있게|감|있도록|살려|이걸|이거|를|을|으로)/g
 function pocket(t: Channel, amount: number, style: GrooveStyle, explicit: boolean): PublicEdit {
   const previous = t.fx.find((f) => f.type === 'pocket')
   const depth = explicit
@@ -40,10 +40,10 @@ export function feel(s: string, ctx: Context): PublicEdit[] | undefined {
   const explicit = s.match(strength)?.[1]
   const amount = Number(explicit ?? (/\b(?:slightly|bit|little)\b|약간|조금/.test(s) ? 40 : 80))
   if (amount < 1 || amount > 100) throw new Error('Use a strength from 1% to 100%.')
-  const picked = /\bselected notes?\b|선택(?:한|된)?\s*(?:노트|음표)/.test(s)
+  const picked = /\bselected notes?\b|선택(?:한|된)?\s*(?:노트|음표)만?/.test(s)
   if (picked && (!ctx.notes?.length || !ctx.clip || !style))
     throw new Error('Select notes in the piano roll and choose a groove.')
-  let query = s.replace(strength, ' ').replace(/\bselected notes?\b|선택(?:한|된)?\s*(?:노트|음표)/, ' ')
+  let query = s.replace(strength, ' ').replace(/\bselected notes?\b|선택(?:한|된)?\s*(?:노트|음표)만?/, ' ')
   if (style) query = query.replace(styles[style], ' ')
   if (mood) query = query.replace(moods[mood], ' ')
   query = compact(query.replace(clipNoun, ' ').replace(filler, ' '))
